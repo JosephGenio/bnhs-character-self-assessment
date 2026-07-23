@@ -1,0 +1,18 @@
+# Reverse proxy for the BNHS backend API.
+# Copy to /etc/nginx/sites-available/bnhs-backend, symlink into sites-enabled,
+# then run `certbot --nginx -d bnhs-admin.synflo.space` (replace with your subdomain)
+# to fill in the SSL directives automatically.
+
+server {
+    listen 80;
+    server_name bnhs-admin.synflo.space;
+
+    location / {
+        proxy_pass http://127.0.0.1:4000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
