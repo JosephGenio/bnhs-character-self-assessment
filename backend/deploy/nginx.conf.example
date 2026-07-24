@@ -1,11 +1,15 @@
 # Reverse proxy for the BNHS backend API.
 # Copy to /etc/nginx/sites-available/bnhs-backend, symlink into sites-enabled,
-# then run `certbot --nginx -d bnhs-admin.synflo.space` (replace with your subdomain)
+# then run `certbot --nginx -d bnhs-api.synflo.space` (replace with your subdomain)
 # to fill in the SSL directives automatically.
+#
+# NOTE: this must be a DIFFERENT hostname from the admin frontend
+# (bnhs-admin.synflo.space), which is a static site on Vercel — pointing both
+# at the same domain means POSTs to /api/* 405 against Vercel's static host.
 
 server {
     listen 80;
-    server_name bnhs-admin.synflo.space;
+    server_name bnhs-api.synflo.space;
 
     location / {
         proxy_pass http://127.0.0.1:4000;
