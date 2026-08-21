@@ -20,7 +20,9 @@ export function SubmissionDetailPage() {
 
   return (
     <div>
-      <Link to="/submissions">&larr; Back to submissions</Link>
+      <Link className="back-link" to="/submissions">
+        &larr; Back to submissions
+      </Link>
       <h2>
         {submission.first_name} {submission.last_name}
       </h2>

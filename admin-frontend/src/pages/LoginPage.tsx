@@ -27,7 +27,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="card" style={{ maxWidth: 400, margin: '4rem auto' }}>
+    <div className="card login-card">
       <h2>Admin Login</h2>
       <form onSubmit={handleSubmit}>
         <div className="field">

@@ -166,7 +166,7 @@ export function SetEditorPage() {
 
       {!locked && (
         <div className="card">
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div className="row">
             <input
               style={{ flex: 1 }}
               placeholder="New question text"

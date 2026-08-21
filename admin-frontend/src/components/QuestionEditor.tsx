@@ -30,7 +30,7 @@ export function QuestionEditor({
 
   return (
     <div className="card">
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.75rem' }}>
+      <div className="row" style={{ marginBottom: '0.75rem' }}>
         <input
           style={{ flex: 1 }}
           value={text}
@@ -58,14 +58,14 @@ export function QuestionEditor({
         />
       ))}
 
-      <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+      <div className="choice-row" style={{ marginTop: '0.5rem' }}>
         <input
           placeholder="New choice text"
           value={newChoiceText}
           onChange={(e) => setNewChoiceText(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleAddChoice()}
         />
-        <button className="btn btn-secondary" type="button" onClick={handleAddChoice}>
+        <button className="btn btn-secondary btn-sm" type="button" onClick={handleAddChoice}>
           Add choice
         </button>
       </div>

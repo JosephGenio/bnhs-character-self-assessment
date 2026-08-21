@@ -14,7 +14,11 @@ export function QRCodeDisplay({ qrDataUrl, targetUrl, setTitle }: Props) {
 
   return (
     <div className="card" style={{ textAlign: 'center' }}>
-      <img src={qrDataUrl} alt={`QR code for ${setTitle}`} style={{ width: 220, height: 220 }} />
+      <img
+        src={qrDataUrl}
+        alt={`QR code for ${setTitle}`}
+        style={{ width: 220, height: 220, maxWidth: '100%' }}
+      />
       <p>
         <a href={targetUrl} target="_blank" rel="noreferrer">
           {targetUrl}

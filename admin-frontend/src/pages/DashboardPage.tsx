@@ -15,7 +15,7 @@ export function DashboardPage() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+      <div className="row-header">
         <h2>Questionnaire Sets</h2>
         <Link className="btn" to="/sets/new">
           + New Set
@@ -42,15 +42,17 @@ export function DashboardPage() {
             <tbody>
               {sets.map((set) => (
                 <tr key={set.id}>
-                  <td>{set.title}</td>
-                  <td>
+                  <td data-label="Title">{set.title}</td>
+                  <td data-label="Status">
                     <span className={`badge ${set.is_published ? 'badge-published' : 'badge-draft'}`}>
                       {set.is_published ? 'Published' : 'Draft'}
                     </span>
                   </td>
-                  <td>{set.submission_count ?? 0}</td>
+                  <td data-label="Submissions">{set.submission_count ?? 0}</td>
                   <td>
-                    <Link to={`/sets/${set.id}`}>{set.is_published ? 'View' : 'Edit'}</Link>
+                    <Link className="btn-action" to={`/sets/${set.id}`}>
+                      {set.is_published ? 'View' : 'Edit'}
+                    </Link>
                   </td>
                 </tr>
               ))}

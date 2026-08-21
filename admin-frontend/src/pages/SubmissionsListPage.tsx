@@ -35,14 +35,16 @@ export function SubmissionsListPage() {
             <tbody>
               {submissions.map((s) => (
                 <tr key={s.id}>
-                  <td>
+                  <td data-label="Student">
                     {s.first_name} {s.last_name}
                   </td>
-                  <td>{s.contact_number || '—'}</td>
-                  <td>{s.set_title}</td>
-                  <td>{new Date(s.submitted_at).toLocaleString()}</td>
+                  <td data-label="Contact">{s.contact_number || '—'}</td>
+                  <td data-label="Set">{s.set_title}</td>
+                  <td data-label="Submitted">{new Date(s.submitted_at).toLocaleString()}</td>
                   <td>
-                    <Link to={`/submissions/${s.id}`}>View</Link>
+                    <Link className="btn-action" to={`/submissions/${s.id}`}>
+                      View
+                    </Link>
                   </td>
                 </tr>
               ))}
